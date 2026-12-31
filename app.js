@@ -306,16 +306,17 @@ function initExplodedView() {
   let userOverride = false;
 
   function applySpread(pct) {
-    const spread = (pct / 100) * 62; // px per layer in Z
+    const spread = (pct / 100) * 92; // generous Z separation for crisp readability
     const center = (layers.length - 1) / 2;
     layers.forEach((el, i) => {
       const z = (center - i) * spread;
       const dist = Math.abs(i - activeIdx);
       el.style.setProperty("--offset", `${z.toFixed(1)}px`);
-      el.style.setProperty("--blur", `${(dist * (pct > 30 ? 0.55 : 0)).toFixed(2)}px`);
+      el.style.setProperty("--blur", `${(dist * (pct > 30 ? 0.35 : 0)).toFixed(2)}px`);
+      el.style.opacity = i === activeIdx ? "1" : `${Math.max(0.42, 0.78 - dist * 0.14).toFixed(2)}`;
     });
-    const tiltX = 62 - (pct / 100) * 14;
-    const tiltZ = -34 + (pct / 100) * 12;
+    const tiltX = 56 - (pct / 100) * 14;
+    const tiltZ = -32 + (pct / 100) * 10;
     stack.style.transform = `rotateX(${tiltX.toFixed(1)}deg) rotateZ(${tiltZ.toFixed(1)}deg)`;
     toggle.textContent = pct > 20 ? "Assemble" : "Explode";
   }
