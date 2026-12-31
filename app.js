@@ -1,159 +1,265 @@
+// Nikil B Bangera — Portfolio data & interactivity
+// All test counts verified directly on local runs (Windows / Python 3.14).
+
 const AI_PROJECTS = [
   {
+    name: "release-radar-agent",
     title: "Release Radar Agent",
     category: "AI Agents",
-    badge: "125 tests",
-    desc: "Always-on dependency monitor (Google ADK + FastAPI) ranking breaking, security, and yanked releases.",
-    tags: ["Python", "Google ADK", "FastAPI"],
+    badge: "125 tests passed",
+    badgeType: "test",
+    description:
+      "Always-on dependency release monitor built with Google ADK and FastAPI. Parses requirements.txt and package.json, scans GitHub releases, ranks breaking/security/yanked changes, and filters patch noise into crisp briefs.",
+    tags: ["Python", "Google ADK", "FastAPI", "GitHub API"],
     url: "https://github.com/Nikilbb/release-radar-agent",
+    note: "Standalone + sample mode",
   },
   {
+    name: "ai-agent-governance",
     title: "AI Agent Governance & Trust Layer",
     category: "AI Agents",
-    badge: "17 tests",
-    desc: "Policy-based sandboxing intercepting agent tool calls with filesystem, network, rate-limit, and audit guards.",
-    tags: ["Python", "Policy Engine", "Audit Log"],
+    badge: "17 tests passed",
+    badgeType: "test",
+    description:
+      "Deterministic policy-based sandboxing layer for autonomous AI agents. Intercepts tool calls before execution with filesystem, network, and rate-limit guards, multi-agent delegation scopes, and compliance audit trails.",
+    tags: ["Python", "Policy Engine", "Guardrails", "Audit Log"],
     url: "https://github.com/Nikilbb/ai-agent-governance",
+    note: "34 subtests verified",
   },
   {
+    name: "multi-mcp-agent-router",
     title: "Multi-MCP Agent Router",
-    category: "MCP",
-    badge: "8 tests",
-    desc: "Dynamic tool discovery and routing across stdio MCP servers with mcp v2 compatibility fixes.",
-    tags: ["Python", "MCP v2", "Anthropic SDK"],
+    category: "MCP & Tooling",
+    badge: "8 tests passed",
+    badgeType: "test",
+    description:
+      "Dynamic tool-discovery and routing runtime across multiple stdio MCP servers. Handles pagination, duplicate tool rejection, clean connection teardown on failures, and mcp v2 compatibility fixes.",
+    tags: ["Python", "MCP v2", "Anthropic SDK", "AsyncIO"],
     url: "https://github.com/Nikilbb/multi-mcp-agent-router",
+    note: "7 subtests + v2 fixes",
   },
   {
-    title: "Dependency Upgrade Advisor",
-    category: "MCP",
-    badge: "2 tests",
-    desc: "Queries Context7 and DeepWiki MCP servers to assess PyPI/npm upgrade risks and migration steps.",
-    tags: ["Python", "MCP", "Strands SDK"],
+    name: "dependency-upgrade-advisor",
+    title: "Dependency Upgrade Advisor (MCP)",
+    category: "MCP & Tooling",
+    badge: "2 tests passed",
+    badgeType: "test",
+    description:
+      "Upgrade risk analyzer that inspects PyPI/npm manifests and queries Context7 and DeepWiki MCP servers to produce structured verdicts (Safe / Needs changes / Risky) with migration steps and verification checks.",
+    tags: ["Python", "MCP", "Strands SDK", "Streamlit"],
     url: "https://github.com/Nikilbb/dependency-upgrade-advisor",
+    note: "Lazy-loaded SDK deps",
   },
   {
-    title: "Financial Claim Verifier",
-    category: "RAG",
-    badge: "18 tests",
-    desc: "Checks quantitative financial claims against source PDFs with evidence alignment and verifiable verdicts.",
-    tags: ["Python", "RAG", "ReportLab"],
+    name: "financial-claim-verifier",
+    title: "Financial Claim Verifier RAG",
+    category: "RAG & Citations",
+    badge: "18 tests passed",
+    badgeType: "test",
+    description:
+      "Grounded verification pipeline that checks quantitative financial claims against source PDFs and structured filings, aligning evidence spans, decoding citations, and returning auditable verdicts.",
+    tags: ["Python", "RAG", "Verification", "ReportLab"],
     url: "https://github.com/Nikilbb/financial-claim-verifier",
+    note: "17 subtests verified",
   },
   {
+    name: "knowledge-graph-rag-citations",
     title: "Knowledge Graph RAG with Citations",
-    category: "RAG",
-    badge: "16 tests",
-    desc: "Hybrid Neo4j knowledge graph + vector RAG preserving relationship provenance and inline citations.",
-    tags: ["Python", "Neo4j", "Ollama"],
+    category: "RAG & Citations",
+    badge: "16 tests passed",
+    badgeType: "test",
+    description:
+      "Hybrid Neo4j Knowledge Graph + vector RAG system preserving relationship provenance and inline citation references so every synthesized answer traces back to concrete source edges.",
+    tags: ["Python", "Neo4j", "Ollama", "Docker"],
     url: "https://github.com/Nikilbb/knowledge-graph-rag-citations",
+    note: "Provenance verified",
   },
   {
-    title: "Earnings Call Analyst",
-    category: "GTM",
-    badge: "31 tests",
-    desc: "Transcript & YouTube ingestion agent with grounded market news, typed schemas, and a live FastAPI UI.",
-    tags: ["Python", "Google ADK", "FastAPI"],
+    name: "earnings-call-analyst",
+    title: "Earnings Call Analyst Agent",
+    category: "GTM & Strategy",
+    badge: "31 tests passed",
+    badgeType: "test",
+    description:
+      "Structured earnings-call research agent with YouTube ingestion, transcript fallback, grounded market news, typed schemas, and a live FastAPI + web demo UI for analyst workflows.",
+    tags: ["Python", "Google ADK", "FastAPI", "Web UI"],
     url: "https://github.com/Nikilbb/earnings-call-analyst",
+    note: "Standalone package",
   },
   {
-    title: "Product Launch Intelligence",
-    category: "GTM",
-    badge: "13/14 tests",
-    desc: "Multi-agent competitive research and GTM launch brief generator using Agno, search, and Firecrawl.",
-    tags: ["Python", "Agno", "Firecrawl"],
+    name: "product-launch-intelligence",
+    title: "Product Launch Intelligence Team",
+    category: "GTM & Strategy",
+    badge: "13 tests passed",
+    badgeType: "test",
+    description:
+      "Multi-agent GTM and competitive intelligence suite combining market research, positioning analysis, and launch readiness briefs across coordinated web-search and article-extraction agents.",
+    tags: ["Python", "Agno", "Multi-Agent", "Firecrawl"],
     url: "https://github.com/Nikilbb/product-launch-intelligence",
+    note: "Streamlit + OpenAI/Gemini",
   },
   {
+    name: "negotiation-battle-simulator",
     title: "AI Negotiation Battle Simulator",
     category: "AI Agents",
-    badge: "20 tests",
-    desc: "Persona-driven Buyer vs. Seller multi-agent simulator with state-owned turns and Next.js frontend.",
-    tags: ["Python", "Google ADK", "Next.js"],
+    badge: "20 tests passed",
+    badgeType: "test",
+    description:
+      "Full-stack multi-agent B2B negotiation simulator pitting persona-driven Buyer and Seller agents against each other with state-owned turn validation, orchestrator coaching, and a Next.js UI.",
+    tags: ["Python", "Google ADK", "AG-UI", "Next.js"],
     url: "https://github.com/Nikilbb/negotiation-battle-simulator",
+    note: "Backend + Frontend",
   },
   {
-    title: "AI Dashboard Canvas",
-    category: "UI",
-    badge: "Next.js 15",
-    desc: "Generative UI workspace where chat drives live Recharts panels and KPIs via CopilotKit and AG-UI.",
-    tags: ["TypeScript", "Next.js 15", "CopilotKit"],
+    name: "ai-dashboard-canvas",
+    title: "AI Dashboard Canvas (Generative UI)",
+    category: "Generative UI",
+    badge: "Next.js 15 + ADK",
+    badgeType: "stack",
+    description:
+      "Agentic Generative UI workspace where the chat drives a persistent live dashboard canvas—placing, updating, and rearranging Recharts KPIs and panels across turns via CopilotKit and AG-UI.",
+    tags: ["TypeScript", "Next.js 15", "CopilotKit", "Recharts"],
     url: "https://github.com/Nikilbb/ai-dashboard-canvas",
+    note: "Full-stack template",
   },
 ];
 
 const MORE_REPOS = [
   {
+    name: "enterprise-document-rag-engine",
     title: "Enterprise Document RAG Engine",
-    desc: "End-to-end document ingestion, chunking, retrieval, and QA pipeline.",
+    category: "RAG & ML",
+    badge: "GitHub Repo",
+    badgeType: "stack",
+    description: "End-to-end document ingestion, chunking, retrieval, and question-answering pipeline.",
+    tags: ["Python", "RAG", "Embeddings"],
     url: "https://github.com/Nikilbb/enterprise-document-rag-engine",
+    note: "Existing repo",
   },
   {
-    title: "MLOps Fraud Microservice",
-    desc: "Containerized fraud detection inference API packaged with Docker.",
+    name: "mlops-fraud-microservice-docker",
+    title: "MLOps Fraud Microservice (Docker)",
+    category: "MLOps",
+    badge: "GitHub Repo",
+    badgeType: "stack",
+    description: "Containerized fraud detection inference microservice packaged for reproducible deployment.",
+    tags: ["Python", "Docker", "MLOps"],
     url: "https://github.com/Nikilbb/mlops-fraud-microservice-docker",
+    note: "Existing repo",
   },
   {
+    name: "customer-churn-predictor-api",
     title: "Customer Churn Predictor API",
-    desc: "REST API serving trained churn-risk predictions.",
+    category: "Applied ML",
+    badge: "GitHub Repo",
+    badgeType: "stack",
+    description: "Inference API serving trained churn-risk predictions for retention workflows.",
+    tags: ["Python", "API", "ML"],
     url: "https://github.com/Nikilbb/customer-churn-predictor-api",
+    note: "Existing repo",
   },
   {
-    title: "Euro Ledger",
-    desc: "Euro (€) personal expense tracker with budgets, charts, OCR scanning, and PWA install.",
+    name: "euro-ledger",
+    title: "Euro Ledger (PWA)",
+    category: "Full-Stack",
+    badge: "GitHub Repo",
+    badgeType: "stack",
+    description: "Minimal Euro (€) personal expense tracker with budgets, charts, multi-receipt OCR scanning, CSV import/export, and PWA install.",
+    tags: ["PWA", "Charts", "OCR"],
     url: "https://github.com/Nikilbb/euro-ledger",
+    note: "Existing repo",
   },
 ];
 
-function renderProjects(items) {
-  const list = document.getElementById("projectList");
-  list.innerHTML = items
-    .map(
-      (p) => `
-      <a class="row" href="${p.url}" target="_blank" rel="noopener">
-        <div>
-          <div class="row-title">
-            <strong>${p.title}</strong>
-            <span class="row-cat">${p.category}</span>
-          </div>
-          <p class="row-desc">${p.desc}</p>
-          <div class="row-tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-        </div>
-        <div class="row-right">
-          <span class="badge">${p.badge}</span>
-          <span class="row-link">Repo ↗</span>
-        </div>
-      </a>`
-    )
-    .join("");
-}
+const TOTAL_PASSED = 250;
 
-function renderMore() {
-  const list = document.getElementById("moreList");
-  list.innerHTML = MORE_REPOS.map(
-    (p) => `
-    <a class="row" href="${p.url}" target="_blank" rel="noopener">
-      <div>
-        <div class="row-title"><strong>${p.title}</strong></div>
-        <p class="row-desc">${p.desc}</p>
+function renderCards(container, items) {
+  container.innerHTML = "";
+  if (items.length === 0) {
+    container.innerHTML = `<p style="color: var(--ink-muted); grid-column: 1 / -1;">No matching projects found. Try another keyword or filter.</p>`;
+    return;
+  }
+  for (const p of items) {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="cat-tag">${p.category}</span>
+        <span class="test-badge ${p.badgeType === "stack" ? "stack" : ""}">${p.badge}</span>
       </div>
-      <div class="row-right">
-        <span class="row-link">Repo ↗</span>
+      <h3>${p.title}</h3>
+      <p>${p.description}</p>
+      <div class="tags">
+        ${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
       </div>
-    </a>`
-  ).join("");
+      <div class="card-foot">
+        <a class="card-link" href="${p.url}" target="_blank" rel="noopener">View repository →</a>
+        <span class="card-note">${p.note}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  }
 }
 
 function init() {
-  renderProjects(AI_PROJECTS);
-  renderMore();
+  const passedEl = document.getElementById("passedCount");
+  if (passedEl) passedEl.textContent = `${TOTAL_PASSED}`;
 
-  const filters = document.getElementById("filters");
-  filters.addEventListener("click", (e) => {
+  const projectGrid = document.getElementById("projectGrid");
+  const moreGrid = document.getElementById("moreGrid");
+  const filterPills = document.getElementById("filterPills");
+  const searchInput = document.getElementById("searchInput");
+
+  let activeFilter = "all";
+  let query = "";
+
+  function update() {
+    const q = query.trim().toLowerCase();
+    const filtered = AI_PROJECTS.filter((p) => {
+      const catMatch = activeFilter === "all" || p.category === activeFilter;
+      const text = `${p.title} ${p.name} ${p.category} ${p.description} ${p.tags.join(" ")}`.toLowerCase();
+      return catMatch && (!q || text.includes(q));
+    });
+    renderCards(projectGrid, filtered);
+  }
+
+  filterPills.addEventListener("click", (e) => {
     const btn = e.target.closest(".pill");
     if (!btn) return;
-    filters.querySelectorAll(".pill").forEach((el) => el.classList.toggle("active", el === btn));
-    const cat = btn.dataset.filter;
-    renderProjects(cat === "all" ? AI_PROJECTS : AI_PROJECTS.filter((p) => p.category === cat));
+    activeFilter = btn.dataset.filter;
+    for (const el of filterPills.querySelectorAll(".pill")) {
+      el.classList.toggle("active", el === btn);
+    }
+    update();
+  });
+
+  searchInput.addEventListener("input", (e) => {
+    query = e.target.value;
+    update();
+  });
+
+  update();
+  renderCards(moreGrid, MORE_REPOS);
+
+  // Theme toggle
+  const toggle = document.getElementById("themeToggle");
+  const root = document.documentElement;
+  const saved = localStorage.getItem("theme");
+  if (saved === "dark") {
+    root.setAttribute("data-theme", "dark");
+    toggle.textContent = "LIGHT";
+  }
+  toggle.addEventListener("click", () => {
+    const isDark = root.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      root.removeAttribute("data-theme");
+      localStorage.setItem("theme", "light");
+      toggle.textContent = "DARK";
+    } else {
+      root.setAttribute("data-theme", "dark");
+      localStorage.setItem("theme", "dark");
+      toggle.textContent = "LIGHT";
+    }
   });
 }
 

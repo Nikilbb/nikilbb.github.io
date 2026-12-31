@@ -4,91 +4,183 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nikil B Bangera — AI Agents, RAG &amp; GTM Systems</title>
-  <meta name="description" content="Simple engineering portfolio of Nikil B Bangera: 10 AI agent, RAG, MCP, and GTM systems plus live n8n outbound automation." />
+  <meta name="description" content="Engineering portfolio of Nikil B Bangera: AI agent governance, MCP tool routing, grounded RAG with citations, multi-agent systems, and end-to-end GTM automation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#top" class="brand">Nikil B Bangera</a>
+      <a href="#top" class="brand">
+        <span class="brand-mark">NB</span>
+        <span>Nikil B Bangera</span>
+      </a>
       <nav class="nav-links">
-        <a href="#featured">Featured</a>
-        <a href="#projects">Projects</a>
-        <a href="#more">More</a>
-        <a href="https://github.com/Nikilbb" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#featured" class="hide-sm">Featured</a>
+        <a href="#projects">AI Portfolio</a>
+        <a href="#more" class="hide-sm">More Repos</a>
+        <a href="https://github.com/Nikilbb" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme">DARK</button>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <!-- Hero -->
+  <main id="top">
     <section class="hero">
-      <p class="eyebrow">AI Engineering · GTM Systems · Applied ML</p>
-      <h1>Building reliable AI agents, grounded RAG, and GTM automation.</h1>
-      <p class="lead">
-        10 open-source AI engineering repositories (250 verified tests) covering agent governance,
-        MCP routing, citation-verified RAG, and multi-agent systems—plus a live n8n outbound workflow.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#projects">Browse projects</a>
-        <a class="btn btn-ghost" href="https://github.com/Nikilbb" target="_blank" rel="noopener">github.com/Nikilbb ↗</a>
+      <div class="container">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          <span>Open to AI Engineering, GTM Systems &amp; Applied ML Roles</span>
+        </div>
+        <h1>Building reliable <span class="accent">AI agents</span>, grounded RAG &amp; GTM automation.</h1>
+        <p class="hero-sub">
+          A curated portfolio of 10 production-minded AI engineering systems — covering policy governance,
+          MCP tool routing, citation-verified RAG, multi-agent intelligence, and generative UI — alongside
+          live n8n outbound automation and deployed ML APIs.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore the 10 AI Projects</a>
+          <a class="btn btn-secondary" href="https://github.com/Nikilbb" target="_blank" rel="noopener">View GitHub (@Nikilbb) →</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-value">10</div>
+            <div class="stat-label">Core AI &amp; Agent Repos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">5+</div>
+            <div class="stat-label">Architectures (MCP / RAG / ADK)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="passedCount">—</div>
+            <div class="stat-label">Automated Tests Verified</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Apache-2.0</div>
+            <div class="stat-label">Open &amp; Properly Attributed</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Featured -->
     <section id="featured" class="section">
-      <div class="section-head">
-        <h2>Featured</h2>
-        <span class="meta">Live workflow</span>
-      </div>
-      <a class="featured-card" href="https://github.com/Nikilbb/n8n-gtm-outbound-play" target="_blank" rel="noopener">
-        <div>
-          <div class="featured-title">n8n-gtm-outbound-play</div>
-          <p class="featured-desc">
-            End-to-end signal-based outbound workflow built in n8n: capture buying signals, suppress customers,
-            score ICP fit (≥70), draft triggered openers, and route seller-ready cards to AEs.
-          </p>
-          <p class="featured-flow">Trigger → Dedupe → ICP Score → Opener → AE Card</p>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Featured Build · Live Workflow</div>
+            <h2>Signal-Based Outbound GTM Play (n8n)</h2>
+            <p class="section-desc">
+              End-to-end outbound automation that captures buying signals, suppresses existing customers,
+              scores ICP fit, drafts trigger-specific openers, and routes seller-ready cards to AEs.
+            </p>
+          </div>
         </div>
-        <span class="arrow">View repo ↗</span>
-      </a>
+
+        <article class="spotlight">
+          <div>
+            <span class="spotlight-badge">EXECUTED LOCALLY · ZERO-KEY DEMO</span>
+            <h3>n8n-gtm-outbound-play</h3>
+            <p>
+              Built in n8n to replace manual spreadsheet prospecting with an auditable pipeline.
+              Each run normalizes domains, filters customers and low-fit accounts, assigns territory owners
+              with SLAs (4h HOT / 24h WARM), and logs skipped records to tune scoring.
+            </p>
+            <div class="pipeline-strip">
+              <span class="pipe-step">Daily 9AM</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-step">Dedupe &amp; Suppress</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-step">ICP Score (≥70)</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-step">Draft Opener</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-step">AE Route &amp; Card</span>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a class="btn btn-primary" href="https://github.com/Nikilbb/n8n-gtm-outbound-play" target="_blank" rel="noopener">View Workflow &amp; Screenshot →</a>
+            </div>
+          </div>
+
+          <div class="spotlight-visual" aria-label="Sample execution summary">
+            <div class="term-head">
+              <span class="term-dot r"></span>
+              <span class="term-dot y"></span>
+              <span class="term-dot g"></span>
+              <span>n8n · GTM Signal-Based Outbound Play</span>
+            </div>
+            <div><span class="term-ok">✓</span> Daily 9AM Scan <span class="term-muted">→ 1 trigger</span></div>
+            <div><span class="term-ok">✓</span> Pull Signal Leads <span class="term-muted">→ 6 accounts</span></div>
+            <div><span class="term-ok">✓</span> Dedupe &amp; Suppress <span class="term-muted">→ 1 customer flagged</span></div>
+            <div><span class="term-ok">✓</span> Enrich &amp; ICP Score <span class="term-muted">→ 0–100 rubric</span></div>
+            <div><span class="term-accent">↳</span> Qualified (≥70): <span class="term-ok">4 routed</span> <span class="term-muted">|</span> <span class="term-muted">2 logged as skipped</span></div>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #262b34;">
+              <span class="term-accent">Status:</span> Workflow executed successfully<br />
+              <span class="term-muted">Includes importable JSON + live canvas screenshot</span>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- 10 AI Projects -->
     <section id="projects" class="section">
-      <div class="section-head">
-        <h2>AI Projects <span class="count">(10)</span></h2>
-        <div class="filters" id="filters" role="tablist" aria-label="Filter projects">
-          <button class="pill active" data-filter="all" type="button">All</button>
-          <button class="pill" data-filter="AI Agents" type="button">Agents</button>
-          <button class="pill" data-filter="RAG" type="button">RAG</button>
-          <button class="pill" data-filter="MCP" type="button">MCP</button>
-          <button class="pill" data-filter="GTM" type="button">GTM</button>
-          <button class="pill" data-filter="UI" type="button">UI</button>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Curated Collection · 10 Repositories</div>
+            <h2>AI Systems &amp; Agent Engineering Portfolio</h2>
+            <p class="section-desc">
+              Ten distinct systems spanning always-on agents, security governance, MCP orchestration,
+              grounded RAG with citations, multi-agent strategy, and interactive generative UI.
+            </p>
+          </div>
         </div>
+
+        <div class="controls">
+          <div class="filter-pills" id="filterPills">
+            <button class="pill active" data-filter="all" type="button">All (10)</button>
+            <button class="pill" data-filter="AI Agents" type="button">AI Agents</button>
+            <button class="pill" data-filter="RAG & Citations" type="button">RAG &amp; Citations</button>
+            <button class="pill" data-filter="MCP & Tooling" type="button">MCP &amp; Tooling</button>
+            <button class="pill" data-filter="GTM & Strategy" type="button">GTM &amp; Strategy</button>
+            <button class="pill" data-filter="Generative UI" type="button">Generative UI</button>
+          </div>
+          <input id="searchInput" class="search-input" type="search" placeholder="Filter by keyword or stack…" aria-label="Filter projects" />
+        </div>
+
+        <div class="grid" id="projectGrid"></div>
       </div>
-      <div class="project-list" id="projectList"></div>
     </section>
 
-    <!-- More Repos -->
     <section id="more" class="section">
-      <div class="section-head">
-        <h2>More Work</h2>
-        <span class="meta">ML · MLOps · Full-Stack</span>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Additional Engineering Work</div>
+            <h2>Applied ML, MLOps &amp; Full-Stack Repos</h2>
+            <p class="section-desc">
+              Earlier standalone projects covering containerized ML inference, ETL pipelines,
+              document RAG, and progressive web apps.
+            </p>
+          </div>
+        </div>
+        <div class="grid" id="moreGrid"></div>
       </div>
-      <div class="project-list compact" id="moreList"></div>
     </section>
   </main>
 
-  <footer class="container footer">
-    <span>© 2026 Nikil B Bangera · <a href="https://github.com/Nikilbb" target="_blank" rel="noopener">GitHub</a></span>
-    <span class="muted">
-      Selected AI repos adapted under Apache 2.0 from
-      <a href="https://github.com/Shubhamsaboo/awesome-llm-apps" target="_blank" rel="noopener">awesome-llm-apps</a>.
-    </span>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        © 2026 Nikil B Bangera · <a href="https://github.com/Nikilbb" target="_blank" rel="noopener">github.com/Nikilbb</a>
+      </div>
+      <div>
+        Selected AI system repos adapted under Apache 2.0 from
+        <a href="https://github.com/Shubhamsaboo/awesome-llm-apps" target="_blank" rel="noopener">awesome-llm-apps</a>
+        with full license attribution.
+      </div>
+    </div>
   </footer>
 
   <script src="./app.js"></script>
