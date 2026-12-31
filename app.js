@@ -465,18 +465,23 @@ function initExplodedView() {
   let userOverride = false;
 
   function applySpread(pct) {
-    const spread = (pct / 100) * 92;
+    // Pure vertical separation along the CAD axis — guaranteed zero overlap at 100%, tight machined stack at 0%
+    const step = 13 + (pct / 100) * 78; // 13px assembled -> 91px fully exploded (slab height = 68px)
     const center = (layers.length - 1) / 2;
+    const hint = document.getElementById("explodeHint");
     layers.forEach((el, i) => {
-      const z = (center - i) * spread;
+      const y = (i - center) * step;
       const dist = Math.abs(i - activeIdx);
-      el.style.setProperty("--offset", `${z.toFixed(1)}px`);
-      el.style.setProperty("--blur", `${(dist * (pct > 30 ? 0.35 : 0)).toFixed(2)}px`);
-      el.style.opacity = i === activeIdx ? "1" : `${Math.max(0.42, 0.78 - dist * 0.14).toFixed(2)}`;
+      const isSelected = i === activeIdx;
+      el.style.zIndex = String(isSelected ? 20 : layers.length - i);
+      el.style.setProperty("--ty", `${y.toFixed(1)}px`);
+      el.style.setProperty("--tx", `${isSelected ? 20 : 0}px`);
+      el.style.setProperty("--sc", `${isSelected ? 1.03 : 1 - dist * 0.015}`);
+      el.style.opacity = isSelected ? "1" : `${pct < 25 ? 0.92 : Math.max(0.55, 0.88 - dist * 0.1).toFixed(2)}`;
     });
-    const tiltX = 56 - (pct / 100) * 14;
-    const tiltZ = -32 + (pct / 100) * 10;
-    stack.style.transform = `rotateX(${tiltX.toFixed(1)}deg) rotateZ(${tiltZ.toFixed(1)}deg)`;
+    if (hint) {
+      hint.textContent = pct < 10 ? "ASSEMBLED STACK" : `EXPLODED CAD AXIS · ${pct}%`;
+    }
     toggle.textContent = pct > 20 ? "Assemble" : "Explode";
   }
 

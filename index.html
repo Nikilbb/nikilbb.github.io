@@ -126,33 +126,45 @@
         <div class="grid-12">
           <div class="col-7" data-reveal style="--delay:80ms">
             <div class="explode-viewport" id="explodeViewport">
+              <div class="explode-axis" aria-hidden="true"></div>
               <div class="explode-stack" id="explodeStack">
-                <div class="stack-layer active" data-layer="0">
-                  <div class="layer-id">05 · SURFACE</div>
-                  <div class="layer-name">Generative UI &amp; Seller Cards</div>
-                  <div class="layer-repo">ai-dashboard-canvas · n8n-gtm-outbound-play</div>
-                </div>
-                <div class="stack-layer" data-layer="1">
-                  <div class="layer-id">04 · ORCHESTRATION</div>
-                  <div class="layer-name">Multi-Agent &amp; GTM Strategy</div>
-                  <div class="layer-repo">negotiation-battle-simulator · product-launch-intelligence</div>
-                </div>
-                <div class="stack-layer" data-layer="2">
-                  <div class="layer-id">03 · EVIDENCE</div>
-                  <div class="layer-name">Grounded RAG &amp; Citations</div>
-                  <div class="layer-repo">financial-claim-verifier · knowledge-graph-rag-citations</div>
-                </div>
-                <div class="stack-layer" data-layer="3">
-                  <div class="layer-id">02 · TOOLING</div>
-                  <div class="layer-name">MCP Router &amp; Governance Gate</div>
-                  <div class="layer-repo">multi-mcp-agent-router · ai-agent-governance</div>
-                </div>
-                <div class="stack-layer" data-layer="4">
-                  <div class="layer-id">01 · SIGNALS</div>
-                  <div class="layer-name">Always-On Monitors &amp; Feeds</div>
-                  <div class="layer-repo">release-radar-agent · earnings-call-analyst</div>
-                </div>
+                <button class="stack-layer active" data-layer="0" type="button">
+                  <span class="slab-left">
+                    <span class="layer-num">05</span>
+                    <span class="layer-name">Surface</span>
+                  </span>
+                  <span class="slab-tag">GENUI · N8N</span>
+                </button>
+                <button class="stack-layer" data-layer="1" type="button">
+                  <span class="slab-left">
+                    <span class="layer-num">04</span>
+                    <span class="layer-name">Orchestration</span>
+                  </span>
+                  <span class="slab-tag">MULTI-AGENT</span>
+                </button>
+                <button class="stack-layer" data-layer="2" type="button">
+                  <span class="slab-left">
+                    <span class="layer-num">03</span>
+                    <span class="layer-name">Evidence</span>
+                  </span>
+                  <span class="slab-tag">KG &amp; VERIFIER</span>
+                </button>
+                <button class="stack-layer" data-layer="3" type="button">
+                  <span class="slab-left">
+                    <span class="layer-num">02</span>
+                    <span class="layer-name">Tooling</span>
+                  </span>
+                  <span class="slab-tag">MCP · POLICY</span>
+                </button>
+                <button class="stack-layer" data-layer="4" type="button">
+                  <span class="slab-left">
+                    <span class="layer-num">01</span>
+                    <span class="layer-name">Signals</span>
+                  </span>
+                  <span class="slab-tag">RADAR · CALLS</span>
+                </button>
               </div>
+              <div class="explode-hint" id="explodeHint">EXPLODED CAD AXIS · 100%</div>
             </div>
           </div>
 
