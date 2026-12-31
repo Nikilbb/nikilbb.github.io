@@ -124,6 +124,59 @@ const AI_PROJECTS = [
   },
 ];
 
+const WEB_APPS = [
+  {
+    name: "thesportswiz",
+    title: "The Sports Wiz (thesportswiz.net)",
+    category: "Client Platform",
+    badge: "CI/CD + Automation",
+    badgeType: "test",
+    description:
+      "Full custom WordPress theme redesign and automated publishing monorepo for a football media site—zero-bloat layout, light/dark mode, JSON-LD SEO schema, SSH/rsync deploy, and twice-daily Google Trends → Gemini → WordPress REST pipeline.",
+    tags: ["WordPress", "Python", "Gemini", "GitHub Actions"],
+    url: "https://github.com/Nikilbb/thesportswiz",
+    liveUrl: "https://thesportswiz.net",
+    note: "Production redesign",
+  },
+  {
+    name: "euro-ledger",
+    title: "Euro Ledger (PWA)",
+    category: "Finance Web App",
+    badge: "TypeScript PWA",
+    badgeType: "test",
+    description:
+      "Minimal Euro (€) personal expense tracker built for daily mobile use—featuring budgets, spending charts, multi-receipt OCR scanning, batch entry, CSV import/export, and offline-ready PWA installation.",
+    tags: ["TypeScript", "PWA", "OCR", "Charts"],
+    url: "https://github.com/Nikilbb/euro-ledger",
+    note: "Installable web app",
+  },
+  {
+    name: "tax-landing-page",
+    title: "Tax & Finance Landing Page",
+    category: "Client Web App",
+    badge: "Live on Vercel",
+    badgeType: "test",
+    description:
+      "Clean, responsive TypeScript web application built for a finance/tax assessment—designed for fast clarity, structured service presentation, and production deployment on Vercel.",
+    tags: ["TypeScript", "Vercel", "Responsive UI"],
+    url: "https://github.com/Nikilbb/tax-landing-page",
+    liveUrl: "https://tax-landing-page-inky.vercel.app",
+    note: "Live deployment",
+  },
+  {
+    name: "SiteForGaneshDesignmaticsLtd",
+    title: "Ganesh Designmatics Ltd Website",
+    category: "Client Website",
+    badge: "Client Delivery",
+    badgeType: "stack",
+    description:
+      "Responsive company website built and delivered for Ganesh Designmatics Ltd during an internship engagement, showcasing services and corporate identity cleanly across desktop and mobile.",
+    tags: ["HTML", "CSS", "Client Project"],
+    url: "https://github.com/Nikilbb/SiteForGaneshDesignmaticsLtd",
+    note: "Internship delivery",
+  },
+];
+
 const MORE_REPOS = [
   {
     name: "enterprise-document-rag-engine",
@@ -159,14 +212,14 @@ const MORE_REPOS = [
     note: "Existing repo",
   },
   {
-    name: "euro-ledger",
-    title: "Euro Ledger (PWA)",
-    category: "Full-Stack",
+    name: "market-etl-analytics-pipeline",
+    title: "Market ETL Analytics Pipeline",
+    category: "Data Eng",
     badge: "GitHub Repo",
     badgeType: "stack",
-    description: "Minimal Euro (€) personal expense tracker with budgets, charts, multi-receipt OCR scanning, CSV import/export, and PWA install.",
-    tags: ["PWA", "Charts", "OCR"],
-    url: "https://github.com/Nikilbb/euro-ledger",
+    description: "Automated ETL pipeline ingesting, transforming, and analyzing market data streams.",
+    tags: ["Python", "ETL", "Analytics"],
+    url: "https://github.com/Nikilbb/market-etl-analytics-pipeline",
     note: "Existing repo",
   },
 ];
@@ -193,7 +246,10 @@ function renderCards(container, items) {
         ${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
       </div>
       <div class="card-foot">
-        <a class="card-link" href="${p.url}" target="_blank" rel="noopener">View repository →</a>
+        <span style="display:flex;gap:14px;align-items:center;">
+          <a class="card-link" href="${p.url}" target="_blank" rel="noopener">View repository →</a>
+          ${p.liveUrl ? `<a class="card-link" style="color:var(--accent);" href="${p.liveUrl}" target="_blank" rel="noopener">Live site ↗</a>` : ""}
+        </span>
         <span class="card-note">${p.note}</span>
       </div>
     `;
@@ -205,6 +261,7 @@ function init() {
   const passedEl = document.getElementById("passedCount");
   if (passedEl) passedEl.textContent = `${TOTAL_PASSED}`;
 
+  const webAppsGrid = document.getElementById("webAppsGrid");
   const projectGrid = document.getElementById("projectGrid");
   const moreGrid = document.getElementById("moreGrid");
   const filterPills = document.getElementById("filterPills");
@@ -239,6 +296,7 @@ function init() {
   });
 
   update();
+  if (webAppsGrid) renderCards(webAppsGrid, WEB_APPS);
   renderCards(moreGrid, MORE_REPOS);
 
   // Theme toggle
