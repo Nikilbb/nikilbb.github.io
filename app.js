@@ -1,5 +1,5 @@
-// Nikil B Bangera — Portfolio data & interactivity
-// All test counts verified directly on local runs (Windows / Python 3.14).
+// Nikil B Bangera — Cinematic Engineering Portfolio
+// Implements scroll camera, depth-of-field parallax, and interactive 5-layer exploded architecture view.
 
 const AI_PROJECTS = [
   {
@@ -90,7 +90,7 @@ const AI_PROJECTS = [
     name: "product-launch-intelligence",
     title: "Product Launch Intelligence Team",
     category: "GTM & Strategy",
-    badge: "13 tests passed",
+    badge: "13/14 passed",
     badgeType: "test",
     description:
       "Multi-agent GTM and competitive intelligence suite combining market research, positioning analysis, and launch readiness briefs across coordinated web-search and article-extraction agents.",
@@ -171,6 +171,44 @@ const MORE_REPOS = [
   },
 ];
 
+const LAYERS = [
+  {
+    badge: "05 · SURFACE",
+    title: "Generative UI & Seller Cards",
+    desc: "Where intelligence turns into action: persistent CopilotKit/Recharts dashboard canvases and routed n8n seller review cards with zero spreadsheet handoffs.",
+    link: "https://github.com/Nikilbb/ai-dashboard-canvas",
+    label: "github.com/Nikilbb/ai-dashboard-canvas →",
+  },
+  {
+    badge: "04 · ORCHESTRATION",
+    title: "Multi-Agent & GTM Strategy",
+    desc: "Stateful multi-agent teams with strict turn validation, persona simulation, and competitive launch intelligence synthesis across specialized tools.",
+    link: "https://github.com/Nikilbb/negotiation-battle-simulator",
+    label: "github.com/Nikilbb/negotiation-battle-simulator →",
+  },
+  {
+    badge: "03 · EVIDENCE",
+    title: "Grounded RAG & Citations",
+    desc: "Hybrid Neo4j Knowledge Graph RAG and quantitative financial claim verification that preserve provenance and block hallucinated outputs.",
+    link: "https://github.com/Nikilbb/knowledge-graph-rag-citations",
+    label: "github.com/Nikilbb/knowledge-graph-rag-citations →",
+  },
+  {
+    badge: "02 · TOOLING",
+    title: "MCP Router & Governance Gate",
+    desc: "Deterministic policy sandboxing, rate-limit enforcement, and dynamic multi-server MCP tool discovery with clean lifecycle teardown.",
+    link: "https://github.com/Nikilbb/ai-agent-governance",
+    label: "github.com/Nikilbb/ai-agent-governance →",
+  },
+  {
+    badge: "01 · SIGNALS",
+    title: "Always-On Monitors & Feeds",
+    desc: "Continuous watchers ingesting GitHub releases, earnings calls, and live account triggers — ranking only high-signal changes for downstream agents.",
+    link: "https://github.com/Nikilbb/release-radar-agent",
+    label: "github.com/Nikilbb/release-radar-agent →",
+  },
+];
+
 const TOTAL_PASSED = 250;
 
 function renderCards(container, items) {
@@ -199,6 +237,129 @@ function renderCards(container, items) {
     `;
     container.appendChild(card);
   }
+}
+
+function initScrollCameraAndDoF() {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const heroTrack = document.getElementById("heroTrack");
+  const cameraRig = document.getElementById("cameraRig");
+  const sceneType = document.getElementById("sceneType");
+  const sculpture = document.getElementById("heroSculpture");
+  const camHud = document.getElementById("camHud");
+
+  let mx = 0, my = 0, curMx = 0, curMy = 0;
+  let scrollP = 0, curP = 0;
+
+  window.addEventListener("pointermove", (e) => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 2;
+    my = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  function updateTargets() {
+    const rect = heroTrack.getBoundingClientRect();
+    const maxScroll = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
+    scrollP = Math.min(1, Math.max(0, -rect.top / maxScroll));
+  }
+
+  window.addEventListener("scroll", updateTargets, { passive: true });
+  updateTargets();
+
+  if (prefersReduced) return;
+
+  function tick() {
+    curMx += (mx - curMx) * 0.06;
+    curMy += (my - curMy) * 0.06;
+    curP += (scrollP - curP) * 0.09;
+
+    const z = Math.round(curP * 190);
+    const pitch = curP * 10 - curMy * 3.5;
+    const yaw = curMx * 5.2 - curP * 4;
+    const scale = 1 - curP * 0.06;
+
+    cameraRig.style.transform = `translate3d(0, ${-curP * 38}px, ${z}px) rotateX(${pitch}deg) rotateY(${yaw}deg) scale(${scale})`;
+    sceneType.style.transform = `translate3d(${-curMx * 26}px, ${curP * 54 - curMy * 16}px, -220px) scale(${1.16 + curP * 0.14})`;
+    sceneType.style.filter = `blur(${(2.4 + curP * 3.6).toFixed(2)}px)`;
+    sculpture.style.transform = `translate3d(${curMx * 14}px, ${-curP * 28}px, ${curP * 60}px)`;
+
+    if (camHud) {
+      camHud.textContent = `CAM Z:${String(z).padStart(3, "0")}`;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function initExplodedView() {
+  const stack = document.getElementById("explodeStack");
+  const layers = Array.from(stack.querySelectorAll(".stack-layer"));
+  const buttons = Array.from(document.querySelectorAll(".layer-btn"));
+  const range = document.getElementById("explodeRange");
+  const toggle = document.getElementById("toggleExplode");
+  const section = document.getElementById("architecture");
+
+  const detailBadge = document.getElementById("detailBadge");
+  const detailTitle = document.getElementById("detailTitle");
+  const detailDesc = document.getElementById("detailDesc");
+  const detailLink = document.getElementById("detailLink");
+
+  let activeIdx = 0;
+  let userOverride = false;
+
+  function applySpread(pct) {
+    const spread = (pct / 100) * 62; // px per layer in Z
+    const center = (layers.length - 1) / 2;
+    layers.forEach((el, i) => {
+      const z = (center - i) * spread;
+      const dist = Math.abs(i - activeIdx);
+      el.style.setProperty("--offset", `${z.toFixed(1)}px`);
+      el.style.setProperty("--blur", `${(dist * (pct > 30 ? 0.55 : 0)).toFixed(2)}px`);
+    });
+    const tiltX = 62 - (pct / 100) * 14;
+    const tiltZ = -34 + (pct / 100) * 12;
+    stack.style.transform = `rotateX(${tiltX.toFixed(1)}deg) rotateZ(${tiltZ.toFixed(1)}deg)`;
+    toggle.textContent = pct > 20 ? "Assemble" : "Explode";
+  }
+
+  function selectLayer(idx) {
+    activeIdx = idx;
+    layers.forEach((el, i) => el.classList.toggle("active", i === idx));
+    buttons.forEach((el, i) => el.classList.toggle("active", i === idx));
+    const info = LAYERS[idx];
+    detailBadge.textContent = info.badge;
+    detailTitle.textContent = info.title;
+    detailDesc.textContent = info.desc;
+    detailLink.href = info.link;
+    detailLink.textContent = info.label;
+    applySpread(Number(range.value));
+  }
+
+  layers.forEach((el, i) => el.addEventListener("click", () => selectLayer(i)));
+  buttons.forEach((el, i) => el.addEventListener("click", () => selectLayer(i)));
+
+  range.addEventListener("input", () => {
+    userOverride = true;
+    applySpread(Number(range.value));
+  });
+
+  toggle.addEventListener("click", () => {
+    userOverride = true;
+    const next = Number(range.value) > 20 ? 0 : 88;
+    range.value = String(next);
+    applySpread(next);
+  });
+
+  // Scroll-linked exploded view until the user drags the slider manually
+  window.addEventListener("scroll", () => {
+    if (userOverride) return;
+    const rect = section.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const raw = (vh - rect.top) / (vh + rect.height * 0.45);
+    const pct = Math.round(Math.min(1, Math.max(0, raw)) * 96);
+    range.value = String(pct);
+    applySpread(pct);
+  }, { passive: true });
+
+  selectLayer(0);
 }
 
 function init() {
@@ -240,27 +401,8 @@ function init() {
 
   update();
   renderCards(moreGrid, MORE_REPOS);
-
-  // Theme toggle
-  const toggle = document.getElementById("themeToggle");
-  const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
-  if (saved === "dark") {
-    root.setAttribute("data-theme", "dark");
-    toggle.textContent = "LIGHT";
-  }
-  toggle.addEventListener("click", () => {
-    const isDark = root.getAttribute("data-theme") === "dark";
-    if (isDark) {
-      root.removeAttribute("data-theme");
-      localStorage.setItem("theme", "light");
-      toggle.textContent = "DARK";
-    } else {
-      root.setAttribute("data-theme", "dark");
-      localStorage.setItem("theme", "dark");
-      toggle.textContent = "LIGHT";
-    }
-  });
+  initScrollCameraAndDoF();
+  initExplodedView();
 }
 
 document.addEventListener("DOMContentLoaded", init);

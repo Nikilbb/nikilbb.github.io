@@ -4,13 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nikil B Bangera — AI Agents, RAG &amp; GTM Systems</title>
-  <meta name="description" content="Engineering portfolio of Nikil B Bangera: AI agent governance, MCP tool routing, grounded RAG with citations, multi-agent systems, and end-to-end GTM automation." />
+  <meta name="description" content="Cinematic engineering portfolio of Nikil B Bangera: AI agent governance, MCP tool routing, grounded RAG with citations, multi-agent systems, and end-to-end GTM automation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
   <header class="nav">
     <div class="container nav-inner">
       <a href="#top" class="brand">
@@ -18,48 +21,162 @@
         <span>Nikil B Bangera</span>
       </a>
       <nav class="nav-links">
-        <a href="#featured" class="hide-sm">Featured</a>
-        <a href="#projects">AI Portfolio</a>
-        <a href="#more" class="hide-sm">More Repos</a>
+        <a href="#architecture" class="hide-sm">Exploded Stack</a>
+        <a href="#featured" class="hide-sm">Live Flow</a>
+        <a href="#projects">10 AI Repos</a>
         <a href="https://github.com/Nikilbb" target="_blank" rel="noopener">GitHub</a>
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme">DARK</button>
+        <span class="nav-hud" id="camHud">CAM Z:000</span>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <!-- 1. FULL-BLEED HERO · 2. LOW-KEY LIGHTING · 3. TYPE IN THE SCENE · 4. DEPTH OF FIELD · 5. SCROLL CAMERA -->
+    <section class="hero-scroll-track" id="heroTrack">
+      <div class="hero-stage">
+        <div class="key-beam" aria-hidden="true"></div>
+        <div class="dof-orb dof-orb-back" aria-hidden="true"></div>
+        <div class="dof-orb dof-orb-front" aria-hidden="true"></div>
+        <div class="studio-floor" aria-hidden="true"></div>
+
+        <div class="camera-rig" id="cameraRig">
+          <!-- Monumental Type in the Scene (background DoF plane) -->
+          <div class="scene-type" id="sceneType" aria-hidden="true">
+            <span>AGENTIC</span>
+            <span class="row-offset">SYSTEMS</span>
+          </div>
+
+          <div class="hero-inner">
+            <div class="hero">
+              <div class="eyebrow">
+                <span class="status-dot"></span>
+                <span>AI Engineering · GTM Systems · Applied ML</span>
+              </div>
+              <h1>Building reliable <span class="accent">AI agents</span>, grounded RAG &amp; GTM automation.</h1>
+              <p class="hero-sub">
+                Ten verified, open-source AI systems spanning policy governance, MCP orchestration,
+                citation-grounded RAG, multi-agent strategy, and generative UI — paired with live n8n automation.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#architecture">Inspect Exploded Stack</a>
+                <a class="btn btn-secondary" href="https://github.com/Nikilbb" target="_blank" rel="noopener">GitHub (@Nikilbb) →</a>
+              </div>
+              <div class="hero-metrics">
+                <div class="metric">
+                  <strong>10</strong>
+                  <span>AI &amp; Agent Repos</span>
+                </div>
+                <div class="metric">
+                  <strong id="passedCount">250</strong>
+                  <span>Tests Verified</span>
+                </div>
+                <div class="metric">
+                  <strong>5+</strong>
+                  <span>Architectures</span>
+                </div>
+                <div class="metric">
+                  <strong>Apache-2.0</strong>
+                  <span>Open &amp; Attributed</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Multi-plane floating stack with optical depth of field -->
+            <div class="hero-sculpture" id="heroSculpture" aria-hidden="true">
+              <div class="glass-plane p1">
+                <div class="plane-label"><span>Depth -90</span><span>Layer 01</span></div>
+                <div class="plane-title">Knowledge Graph RAG</div>
+                <div class="plane-meta">Neo4j · Provenance · Citations</div>
+              </div>
+              <div class="glass-plane p2">
+                <div class="plane-label"><span>Focus Plane</span><span>Layer 02</span></div>
+                <div class="plane-title">AI Agent Governance</div>
+                <div class="plane-meta">Policy Engine · Audit · Trust</div>
+              </div>
+              <div class="glass-plane p3">
+                <div class="plane-label"><span>Depth +68</span><span>Layer 03</span></div>
+                <div class="plane-title">Multi-MCP Router</div>
+                <div class="plane-meta">Tool Discovery · AsyncIO · v2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll Camera</span>
+          <span class="scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPLODED VIEW — Interactive 5-Layer 3D System Architecture -->
+    <section id="architecture" class="section explode-section">
       <div class="container">
-        <div class="eyebrow">
-          <span class="status-dot"></span>
-          <span>Open to AI Engineering, GTM Systems &amp; Applied ML Roles</span>
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Interactive Exploded View</div>
+            <h2>Anatomy of a Reliable AI System</h2>
+            <p class="section-desc">
+              Scroll or drag the separation slider to explode the five architectural layers. Click any layer
+              to inspect how the repositories fit together end to end.
+            </p>
+          </div>
         </div>
-        <h1>Building reliable <span class="accent">AI agents</span>, grounded RAG &amp; GTM automation.</h1>
-        <p class="hero-sub">
-          A curated portfolio of 10 production-minded AI engineering systems — covering policy governance,
-          MCP tool routing, citation-verified RAG, multi-agent intelligence, and generative UI — alongside
-          live n8n outbound automation and deployed ML APIs.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">Explore the 10 AI Projects</a>
-          <a class="btn btn-secondary" href="https://github.com/Nikilbb" target="_blank" rel="noopener">View GitHub (@Nikilbb) →</a>
-        </div>
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-value">10</div>
-            <div class="stat-label">Core AI &amp; Agent Repos</div>
+
+        <div class="explode-grid">
+          <div class="explode-viewport" id="explodeViewport">
+            <div class="explode-stack" id="explodeStack">
+              <div class="stack-layer active" data-layer="0">
+                <div class="layer-id">05 · SURFACE</div>
+                <div class="layer-name">Generative UI &amp; Seller Cards</div>
+                <div class="layer-repo">ai-dashboard-canvas · n8n-gtm-outbound-play</div>
+              </div>
+              <div class="stack-layer" data-layer="1">
+                <div class="layer-id">04 · ORCHESTRATION</div>
+                <div class="layer-name">Multi-Agent &amp; GTM Strategy</div>
+                <div class="layer-repo">negotiation-battle-simulator · product-launch-intelligence</div>
+              </div>
+              <div class="stack-layer" data-layer="2">
+                <div class="layer-id">03 · EVIDENCE</div>
+                <div class="layer-name">Grounded RAG &amp; Citations</div>
+                <div class="layer-repo">financial-claim-verifier · knowledge-graph-rag-citations</div>
+              </div>
+              <div class="stack-layer" data-layer="3">
+                <div class="layer-id">02 · TOOLING</div>
+                <div class="layer-name">MCP Router &amp; Governance Gate</div>
+                <div class="layer-repo">multi-mcp-agent-router · ai-agent-governance</div>
+              </div>
+              <div class="stack-layer" data-layer="4">
+                <div class="layer-id">01 · SIGNALS</div>
+                <div class="layer-name">Always-On Monitors &amp; Feeds</div>
+                <div class="layer-repo">release-radar-agent · earnings-call-analyst</div>
+              </div>
+            </div>
           </div>
-          <div class="stat-card">
-            <div class="stat-value">5+</div>
-            <div class="stat-label">Architectures (MCP / RAG / ADK)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="passedCount">—</div>
-            <div class="stat-label">Automated Tests Verified</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">Apache-2.0</div>
-            <div class="stat-label">Open &amp; Properly Attributed</div>
+
+          <div class="explode-panel">
+            <div class="explode-controls">
+              <label for="explodeRange">EXPLODE</label>
+              <input id="explodeRange" type="range" min="0" max="100" value="72" />
+              <button id="toggleExplode" class="pill" type="button">Assemble</button>
+            </div>
+
+            <div class="explode-detail" id="explodeDetail">
+              <span class="badge" id="detailBadge">05 · SURFACE</span>
+              <h3 id="detailTitle">Generative UI &amp; Seller Cards</h3>
+              <p id="detailDesc">
+                Where intelligence turns into action: persistent CopilotKit/Recharts dashboard canvases and routed n8n seller review cards with zero spreadsheet handoffs.
+              </p>
+              <a id="detailLink" class="repo-link" href="https://github.com/Nikilbb/ai-dashboard-canvas" target="_blank" rel="noopener">github.com/Nikilbb/ai-dashboard-canvas →</a>
+            </div>
+
+            <div class="layer-list" id="layerList">
+              <button class="layer-btn active" data-layer="0" type="button"><span>05 · Surface</span><span>GenUI / n8n</span></button>
+              <button class="layer-btn" data-layer="1" type="button"><span>04 · Orchestration</span><span>Multi-Agent</span></button>
+              <button class="layer-btn" data-layer="2" type="button"><span>03 · Evidence</span><span>KG &amp; Verifier RAG</span></button>
+              <button class="layer-btn" data-layer="3" type="button"><span>02 · Tooling</span><span>MCP &amp; Policy Gate</span></button>
+              <button class="layer-btn" data-layer="4" type="button"><span>01 · Signals</span><span>Monitors &amp; Calls</span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -98,9 +215,7 @@
               <span class="pipe-arrow">→</span>
               <span class="pipe-step">AE Route &amp; Card</span>
             </div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <a class="btn btn-primary" href="https://github.com/Nikilbb/n8n-gtm-outbound-play" target="_blank" rel="noopener">View Workflow &amp; Screenshot →</a>
-            </div>
+            <a class="btn btn-primary" href="https://github.com/Nikilbb/n8n-gtm-outbound-play" target="_blank" rel="noopener">View Workflow &amp; Screenshot →</a>
           </div>
 
           <div class="spotlight-visual" aria-label="Sample execution summary">
@@ -115,9 +230,9 @@
             <div><span class="term-ok">✓</span> Dedupe &amp; Suppress <span class="term-muted">→ 1 customer flagged</span></div>
             <div><span class="term-ok">✓</span> Enrich &amp; ICP Score <span class="term-muted">→ 0–100 rubric</span></div>
             <div><span class="term-accent">↳</span> Qualified (≥70): <span class="term-ok">4 routed</span> <span class="term-muted">|</span> <span class="term-muted">2 logged as skipped</span></div>
-            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #262b34;">
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);">
               <span class="term-accent">Status:</span> Workflow executed successfully<br />
-              <span class="term-muted">Includes importable JSON + live canvas screenshot</span>
+              <span class="term-muted">Importable JSON + live canvas screenshot</span>
             </div>
           </div>
         </article>
