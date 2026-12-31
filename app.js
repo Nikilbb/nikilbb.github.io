@@ -1,5 +1,6 @@
 // Nikil B Bangera — Cinematic Engineering Portfolio
-// Implements scroll camera, depth-of-field parallax, and interactive 5-layer exploded architecture view.
+// WebGL GLSL low-key hero · Scroll camera · Depth of field · Exploded view
+// 12-column grid · Staggered reveal · Micro-interactions · Single cobalt accent
 
 const AI_PROJECTS = [
   {
@@ -7,7 +8,6 @@ const AI_PROJECTS = [
     title: "Release Radar Agent",
     category: "AI Agents",
     badge: "125 tests passed",
-    badgeType: "test",
     description:
       "Always-on dependency release monitor built with Google ADK and FastAPI. Parses requirements.txt and package.json, scans GitHub releases, ranks breaking/security/yanked changes, and filters patch noise into crisp briefs.",
     tags: ["Python", "Google ADK", "FastAPI", "GitHub API"],
@@ -19,7 +19,6 @@ const AI_PROJECTS = [
     title: "AI Agent Governance & Trust Layer",
     category: "AI Agents",
     badge: "17 tests passed",
-    badgeType: "test",
     description:
       "Deterministic policy-based sandboxing layer for autonomous AI agents. Intercepts tool calls before execution with filesystem, network, and rate-limit guards, multi-agent delegation scopes, and compliance audit trails.",
     tags: ["Python", "Policy Engine", "Guardrails", "Audit Log"],
@@ -31,7 +30,6 @@ const AI_PROJECTS = [
     title: "Multi-MCP Agent Router",
     category: "MCP & Tooling",
     badge: "8 tests passed",
-    badgeType: "test",
     description:
       "Dynamic tool-discovery and routing runtime across multiple stdio MCP servers. Handles pagination, duplicate tool rejection, clean connection teardown on failures, and mcp v2 compatibility fixes.",
     tags: ["Python", "MCP v2", "Anthropic SDK", "AsyncIO"],
@@ -43,7 +41,6 @@ const AI_PROJECTS = [
     title: "Dependency Upgrade Advisor (MCP)",
     category: "MCP & Tooling",
     badge: "2 tests passed",
-    badgeType: "test",
     description:
       "Upgrade risk analyzer that inspects PyPI/npm manifests and queries Context7 and DeepWiki MCP servers to produce structured verdicts (Safe / Needs changes / Risky) with migration steps and verification checks.",
     tags: ["Python", "MCP", "Strands SDK", "Streamlit"],
@@ -55,7 +52,6 @@ const AI_PROJECTS = [
     title: "Financial Claim Verifier RAG",
     category: "RAG & Citations",
     badge: "18 tests passed",
-    badgeType: "test",
     description:
       "Grounded verification pipeline that checks quantitative financial claims against source PDFs and structured filings, aligning evidence spans, decoding citations, and returning auditable verdicts.",
     tags: ["Python", "RAG", "Verification", "ReportLab"],
@@ -67,7 +63,6 @@ const AI_PROJECTS = [
     title: "Knowledge Graph RAG with Citations",
     category: "RAG & Citations",
     badge: "16 tests passed",
-    badgeType: "test",
     description:
       "Hybrid Neo4j Knowledge Graph + vector RAG system preserving relationship provenance and inline citation references so every synthesized answer traces back to concrete source edges.",
     tags: ["Python", "Neo4j", "Ollama", "Docker"],
@@ -79,7 +74,6 @@ const AI_PROJECTS = [
     title: "Earnings Call Analyst Agent",
     category: "GTM & Strategy",
     badge: "31 tests passed",
-    badgeType: "test",
     description:
       "Structured earnings-call research agent with YouTube ingestion, transcript fallback, grounded market news, typed schemas, and a live FastAPI + web demo UI for analyst workflows.",
     tags: ["Python", "Google ADK", "FastAPI", "Web UI"],
@@ -91,7 +85,6 @@ const AI_PROJECTS = [
     title: "Product Launch Intelligence Team",
     category: "GTM & Strategy",
     badge: "13/14 passed",
-    badgeType: "test",
     description:
       "Multi-agent GTM and competitive intelligence suite combining market research, positioning analysis, and launch readiness briefs across coordinated web-search and article-extraction agents.",
     tags: ["Python", "Agno", "Multi-Agent", "Firecrawl"],
@@ -103,7 +96,6 @@ const AI_PROJECTS = [
     title: "AI Negotiation Battle Simulator",
     category: "AI Agents",
     badge: "20 tests passed",
-    badgeType: "test",
     description:
       "Full-stack multi-agent B2B negotiation simulator pitting persona-driven Buyer and Seller agents against each other with state-owned turn validation, orchestrator coaching, and a Next.js UI.",
     tags: ["Python", "Google ADK", "AG-UI", "Next.js"],
@@ -115,7 +107,6 @@ const AI_PROJECTS = [
     title: "AI Dashboard Canvas (Generative UI)",
     category: "Generative UI",
     badge: "Next.js 15 + ADK",
-    badgeType: "stack",
     description:
       "Agentic Generative UI workspace where the chat drives a persistent live dashboard canvas—placing, updating, and rearranging Recharts KPIs and panels across turns via CopilotKit and AG-UI.",
     tags: ["TypeScript", "Next.js 15", "CopilotKit", "Recharts"],
@@ -130,7 +121,6 @@ const MORE_REPOS = [
     title: "Enterprise Document RAG Engine",
     category: "RAG & ML",
     badge: "GitHub Repo",
-    badgeType: "stack",
     description: "End-to-end document ingestion, chunking, retrieval, and question-answering pipeline.",
     tags: ["Python", "RAG", "Embeddings"],
     url: "https://github.com/Nikilbb/enterprise-document-rag-engine",
@@ -141,7 +131,6 @@ const MORE_REPOS = [
     title: "MLOps Fraud Microservice (Docker)",
     category: "MLOps",
     badge: "GitHub Repo",
-    badgeType: "stack",
     description: "Containerized fraud detection inference microservice packaged for reproducible deployment.",
     tags: ["Python", "Docker", "MLOps"],
     url: "https://github.com/Nikilbb/mlops-fraud-microservice-docker",
@@ -152,7 +141,6 @@ const MORE_REPOS = [
     title: "Customer Churn Predictor API",
     category: "Applied ML",
     badge: "GitHub Repo",
-    badgeType: "stack",
     description: "Inference API serving trained churn-risk predictions for retention workflows.",
     tags: ["Python", "API", "ML"],
     url: "https://github.com/Nikilbb/customer-churn-predictor-api",
@@ -163,7 +151,6 @@ const MORE_REPOS = [
     title: "Euro Ledger (PWA)",
     category: "Full-Stack",
     badge: "GitHub Repo",
-    badgeType: "stack",
     description: "Minimal Euro (€) personal expense tracker with budgets, charts, multi-receipt OCR scanning, CSV import/export, and PWA install.",
     tags: ["PWA", "Charts", "OCR"],
     url: "https://github.com/Nikilbb/euro-ledger",
@@ -211,19 +198,185 @@ const LAYERS = [
 
 const TOTAL_PASSED = 250;
 
+/* ---------------- WebGL Volumetric Low-Key Hero Shader ---------------- */
+function initWebGLHero() {
+  const canvas = document.getElementById("heroWebGL");
+  if (!canvas) return;
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: false });
+  if (!gl) return; // graceful CSS fallback
+
+  const vsSource = `
+    attribute vec2 a_pos;
+    void main() {
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+    }
+  `;
+
+  // Low-key obsidian studio + cobalt volumetric key light + subtle drifting caustic waves
+  const fsSource = `
+    precision mediump float;
+    uniform vec2 u_res;
+    uniform float u_time;
+    uniform vec2 u_mouse;
+    uniform float u_scroll;
+
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+    }
+
+    float noise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+        f.y
+      );
+    }
+
+    float fbm(vec2 p) {
+      float v = 0.0;
+      float a = 0.5;
+      for (int i = 0; i < 4; i++) {
+        v += a * noise(p);
+        p *= 2.02;
+        a *= 0.5;
+      }
+      return v;
+    }
+
+    void main() {
+      vec2 uv = gl_FragCoord.xy / u_res.xy;
+      vec2 p = (gl_FragCoord.xy - 0.5 * u_res.xy) / min(u_res.x, u_res.y);
+
+      // Camera-coupled volumetric key light origin
+      vec2 lightPos = vec2(0.32 + u_mouse.x * 0.12 - u_scroll * 0.16, 0.18 - u_mouse.y * 0.08 + u_scroll * 0.14);
+      float d = length(p - lightPos);
+
+      float flow = fbm(p * 1.65 + vec2(u_time * 0.05, -u_time * 0.03) + u_mouse * 0.15);
+      float beam = exp(-d * 1.85) * (0.68 + 0.32 * flow);
+
+      // Secondary deep horizon rim
+      float horizon = exp(-abs(uv.y - 0.14 + u_scroll * 0.08) * 6.5) * 0.22 * flow;
+
+      vec3 base = vec3(0.019, 0.024, 0.034);
+      vec3 cobalt = vec3(0.357, 0.616, 1.0); // #5b9dff single accent
+      vec3 col = base + cobalt * (beam * 0.34 + horizon * 0.28);
+
+      // Soft radial vignette
+      float vig = smoothstep(1.35, 0.28, length(p * vec2(0.88, 1.05)));
+      col *= mix(0.38, 1.0, vig);
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+  }
+
+  const vs = compile(gl.VERTEX_SHADER, vsSource);
+  const fs = compile(gl.FRAGMENT_SHADER, fsSource);
+  if (!vs || !fs) return;
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "a_pos");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, "u_res");
+  const uTime = gl.getUniformLocation(prog, "u_time");
+  const uMouse = gl.getUniformLocation(prog, "u_mouse");
+  const uScroll = gl.getUniformLocation(prog, "u_scroll");
+
+  let mx = 0, my = 0, cmx = 0, cmy = 0, sp = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.floor(canvas.clientWidth * dpr);
+    canvas.height = Math.floor(canvas.clientHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener("pointermove", (e) => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 2;
+    my = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+  window.addEventListener("scroll", () => {
+    sp = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+  }, { passive: true });
+
+  const start = performance.now();
+  function draw(now) {
+    cmx += (mx - cmx) * 0.05;
+    cmy += (my - cmy) * 0.05;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, (now - start) * 0.001);
+    gl.uniform2f(uMouse, cmx, cmy);
+    gl.uniform1f(uScroll, sp);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
+/* ---------------- Cards + Micro-Interactions + Reveal ---------------- */
+function attachCardSpotlight(card) {
+  card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  }, { passive: true });
+}
+
+let revealObserver;
+function observeReveals(root = document) {
+  const els = root.querySelectorAll("[data-reveal]:not(.in-view)");
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+  }
+  els.forEach((el) => revealObserver.observe(el));
+}
+
 function renderCards(container, items) {
   container.innerHTML = "";
   if (items.length === 0) {
-    container.innerHTML = `<p style="color: var(--ink-muted); grid-column: 1 / -1;">No matching projects found. Try another keyword or filter.</p>`;
+    container.innerHTML = `<p class="col-12" style="color: var(--ink-muted);">No matching projects found. Try another keyword or filter.</p>`;
     return;
   }
-  for (const p of items) {
+  items.forEach((p, idx) => {
     const card = document.createElement("article");
-    card.className = "card";
+    card.className = "card col-6";
+    card.setAttribute("data-reveal", "");
+    card.style.setProperty("--delay", `${(idx % 6) * 65}ms`);
     card.innerHTML = `
       <div class="card-top">
         <span class="cat-tag">${p.category}</span>
-        <span class="test-badge ${p.badgeType === "stack" ? "stack" : ""}">${p.badge}</span>
+        <span class="test-badge">${p.badge}</span>
       </div>
       <h3>${p.title}</h3>
       <p>${p.description}</p>
@@ -235,10 +388,13 @@ function renderCards(container, items) {
         <span class="card-note">${p.note}</span>
       </div>
     `;
+    attachCardSpotlight(card);
     container.appendChild(card);
-  }
+  });
+  observeReveals(container);
 }
 
+/* ---------------- Scroll Camera + Progress + DoF ---------------- */
 function initScrollCameraAndDoF() {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const heroTrack = document.getElementById("heroTrack");
@@ -246,6 +402,7 @@ function initScrollCameraAndDoF() {
   const sceneType = document.getElementById("sceneType");
   const sculpture = document.getElementById("heroSculpture");
   const camHud = document.getElementById("camHud");
+  const progressBar = document.getElementById("scrollProgress");
 
   let mx = 0, my = 0, curMx = 0, curMy = 0;
   let scrollP = 0, curP = 0;
@@ -259,11 +416,14 @@ function initScrollCameraAndDoF() {
     const rect = heroTrack.getBoundingClientRect();
     const maxScroll = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
     scrollP = Math.min(1, Math.max(0, -rect.top / maxScroll));
+    const pageMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${Math.min(1, window.scrollY / pageMax).toFixed(4)})`;
+    }
   }
 
   window.addEventListener("scroll", updateTargets, { passive: true });
   updateTargets();
-
   if (prefersReduced) return;
 
   function tick() {
@@ -272,23 +432,22 @@ function initScrollCameraAndDoF() {
     curP += (scrollP - curP) * 0.09;
 
     const z = Math.round(curP * 190);
-    const pitch = curP * 10 - curMy * 3.5;
-    const yaw = curMx * 5.2 - curP * 4;
-    const scale = 1 - curP * 0.06;
+    const pitch = curP * 9.5 - curMy * 3.2;
+    const yaw = curMx * 4.8 - curP * 3.8;
+    const scale = 1 - curP * 0.055;
 
-    cameraRig.style.transform = `translate3d(0, ${-curP * 38}px, ${z}px) rotateX(${pitch}deg) rotateY(${yaw}deg) scale(${scale})`;
-    sceneType.style.transform = `translate3d(${-curMx * 26}px, ${curP * 54 - curMy * 16}px, -220px) scale(${1.16 + curP * 0.14})`;
+    cameraRig.style.transform = `translate3d(0, ${-curP * 36}px, ${z}px) rotateX(${pitch}deg) rotateY(${yaw}deg) scale(${scale})`;
+    sceneType.style.transform = `translate3d(${-curMx * 24}px, ${curP * 52 - curMy * 14}px, -220px) scale(${1.15 + curP * 0.14})`;
     sceneType.style.filter = `blur(${(2.4 + curP * 3.6).toFixed(2)}px)`;
-    sculpture.style.transform = `translate3d(${curMx * 14}px, ${-curP * 28}px, ${curP * 60}px)`;
+    sculpture.style.transform = `translate3d(${curMx * 14}px, ${-curP * 26}px, ${curP * 56}px)`;
 
-    if (camHud) {
-      camHud.textContent = `CAM Z:${String(z).padStart(3, "0")}`;
-    }
+    if (camHud) camHud.textContent = `CAM Z:${String(z).padStart(3, "0")}`;
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
 }
 
+/* ---------------- Interactive Exploded 5-Layer Stack ---------------- */
 function initExplodedView() {
   const stack = document.getElementById("explodeStack");
   const layers = Array.from(stack.querySelectorAll(".stack-layer"));
@@ -306,7 +465,7 @@ function initExplodedView() {
   let userOverride = false;
 
   function applySpread(pct) {
-    const spread = (pct / 100) * 92; // generous Z separation for crisp readability
+    const spread = (pct / 100) * 92;
     const center = (layers.length - 1) / 2;
     layers.forEach((el, i) => {
       const z = (center - i) * spread;
@@ -349,7 +508,6 @@ function initExplodedView() {
     applySpread(next);
   });
 
-  // Scroll-linked exploded view until the user drags the slider manually
   window.addEventListener("scroll", () => {
     if (userOverride) return;
     const rect = section.getBoundingClientRect();
@@ -400,8 +558,10 @@ function init() {
     update();
   });
 
+  initWebGLHero();
   update();
   renderCards(moreGrid, MORE_REPOS);
+  observeReveals();
   initScrollCameraAndDoF();
   initExplodedView();
 }
