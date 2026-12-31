@@ -672,19 +672,23 @@ a {
   z-index: 2;
 }
 
-/* Solid machined isometric slab — zero bleed-through, zero Z-clipping */
+/* Solid machined isometric slab — zero bleed-through, zero Z-clipping + specular shine on hover */
 .stack-layer {
   --ty: 0px;
   --tx: 0px;
   --sc: 1;
+  --sx: 50%;
+  --sy: 50%;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 68px;
   padding: 0 22px;
+  overflow: hidden;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background:
+    radial-gradient(190px circle at var(--sx) var(--sy), rgba(147, 197, 253, 0.22), transparent 62%),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
     linear-gradient(180deg, #151a24 0%, #0d1017 100%);
   color: var(--ink);
@@ -709,13 +713,70 @@ a {
     opacity 0.24s ease;
 }
 
+/* Specular light sweep + razor edge glint on hover */
+.stack-layer::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.20) 47%,
+    rgba(91, 157, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.14) 53%,
+    transparent 66%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stack-layer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 38%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #cfe3ff, var(--accent), transparent);
+  filter: drop-shadow(0 0 6px var(--accent));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.stack-layer:hover::before {
+  transform: translateX(115%);
+}
+
+.stack-layer:hover::after {
+  opacity: 1;
+  animation: edgeSpark 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes edgeSpark {
+  0% { left: -40%; opacity: 0; }
+  20% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 105%; opacity: 0; }
+}
+
 /* Un-skew content so typography stays razor-sharp */
 .stack-layer > * {
+  position: relative;
+  z-index: 2;
   transform: skewX(16deg);
 }
 
 .stack-layer:hover {
-  border-color: var(--accent-border);
+  border-color: rgba(147, 197, 253, 0.72);
+  box-shadow:
+    0 8px 0 -1px #0a1426,
+    0 9px 0 -1px rgba(91, 157, 255, 0.45),
+    0 0 28px rgba(91, 157, 255, 0.36),
+    0 24px 48px rgba(0, 0, 0, 0.84),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
   opacity: 1 !important;
 }
 
@@ -1037,9 +1098,29 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(280px circle at var(--mx) var(--my), rgba(91, 157, 255, 0.13), transparent 65%);
+  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(147, 197, 253, 0.18), transparent 62%);
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+
+/* Crisp diagonal sheen sweep across hovered cards */
+.card::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -130%;
+  width: 65%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 46%,
+    rgba(91, 157, 255, 0.20) 50%,
+    rgba(255, 255, 255, 0.05) 54%,
+    transparent 80%
+  );
+  transform: skewX(-18deg);
   pointer-events: none;
 }
 
@@ -1047,11 +1128,32 @@ a {
   opacity: 1;
 }
 
+.card:hover::after {
+  left: 165%;
+  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .card:hover {
   transform: translateY(-4px);
-  border-color: var(--accent-border);
+  border-color: rgba(147, 197, 253, 0.65);
   background: var(--surface-hover);
-  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.54);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.56),
+    0 0 26px rgba(91, 157, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Tiny ephemeral spark particles on hover / click */
+.hover-spark {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e0eeff;
+  box-shadow: 0 0 8px var(--accent), 0 0 16px var(--accent);
+  pointer-events: none;
+  z-index: 120;
+  will-change: transform, opacity;
 }
 
 .card-top {

@@ -526,6 +526,46 @@ function initExplodedView() {
   selectLayer(0);
 }
 
+function emitSparks(x, y, count = 8) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("span");
+    p.className = "hover-spark";
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+    const dist = 20 + Math.random() * 34;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist;
+    p.style.left = `${x}px`;
+    p.style.top = `${y}px`;
+    document.body.appendChild(p);
+    p.animate(
+      [
+        { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(0.15)`, opacity: 0 },
+      ],
+      { duration: 420 + Math.random() * 200, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+    ).onfinish = () => p.remove();
+  }
+}
+
+function initHoverSparks() {
+  document.addEventListener("pointerenter", (e) => {
+    if (!(e.target instanceof Element)) return;
+    if (!e.target.matches(".stack-layer, .btn-primary, .glass-plane, .layer-btn")) return;
+    const target = e.target;
+    const r = target.getBoundingClientRect();
+    emitSparks(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, target.classList.contains("stack-layer") ? 9 : 6);
+  }, true);
+
+  document.addEventListener("pointermove", (e) => {
+    const slab = e.target.closest?.(".stack-layer");
+    if (!slab) return;
+    const r = slab.getBoundingClientRect();
+    slab.style.setProperty("--sx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    slab.style.setProperty("--sy", `${((e.clientY - r.top) / r.height) * 100}%`);
+  }, { passive: true });
+}
+
 function init() {
   const passedEl = document.getElementById("passedCount");
   if (passedEl) passedEl.textContent = `${TOTAL_PASSED}`;
@@ -569,6 +609,7 @@ function init() {
   observeReveals();
   initScrollCameraAndDoF();
   initExplodedView();
+  initHoverSparks();
 }
 
 document.addEventListener("DOMContentLoaded", init);
