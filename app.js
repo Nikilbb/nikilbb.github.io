@@ -126,6 +126,45 @@ const AI_PROJECTS = [
 
 const WEB_APPS = [
   {
+    name: "pulseboard-saas-analytics",
+    title: "PulseBoard — SaaS Analytics",
+    category: "SaaS Web App",
+    badge: "Live Demo",
+    badgeType: "test",
+    description:
+      "Interactive SaaS revenue & retention analytics dashboard with MRR area chart + hover tooltips, plan mix breakdown, 6-month cohort heatmap, sortable accounts table, CSV export, and dark/light mode.",
+    tags: ["JavaScript", "Canvas Chart", "SaaS UI", "CSV Export"],
+    url: "https://github.com/Nikilbb/pulseboard-saas-analytics",
+    liveUrl: "https://nikilbb.github.io/pulseboard-saas-analytics/",
+    note: "Client-side demo",
+  },
+  {
+    name: "invoiceloft-studio",
+    title: "InvoiceLoft — Invoice Builder",
+    category: "SMB Web App",
+    badge: "Live Demo",
+    badgeType: "test",
+    description:
+      "Private, print-ready invoice & estimate generator with live split-pane A4 preview, multi-currency (€/$/£/₹) VAT/discount math, localStorage drafts, and one-click PDF/Print export.",
+    tags: ["JavaScript", "Print CSS", "localStorage", "PDF"],
+    url: "https://github.com/Nikilbb/invoiceloft-studio",
+    liveUrl: "https://nikilbb.github.io/invoiceloft-studio/",
+    note: "Client-side demo",
+  },
+  {
+    name: "jsoncraft-devstudio",
+    title: "JsonCraft — API & JSON Workbench",
+    category: "Developer Tool",
+    badge: "Live Demo",
+    badgeType: "test",
+    description:
+      "100% browser-based developer utility: real-time JSON validation, collapsible tree viewer, TypeScript interface generator, RFC-safe CSV export, structural diff viewer, and copy/download actions.",
+    tags: ["JavaScript", "TypeScript Gen", "JSON Diff", "CSV"],
+    url: "https://github.com/Nikilbb/jsoncraft-devstudio",
+    liveUrl: "https://nikilbb.github.io/jsoncraft-devstudio/",
+    note: "Client-side demo",
+  },
+  {
     name: "thesportswiz",
     title: "The Sports Wiz (thesportswiz.net)",
     category: "Client Platform",
