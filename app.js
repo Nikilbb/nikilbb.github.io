@@ -126,6 +126,32 @@ const AI_PROJECTS = [
 
 const WEB_APPS = [
   {
+    name: "signalcrm-pipeline",
+    title: "SignalCRM — B2B SaaS Pipeline",
+    category: "CRM Web App",
+    badge: "Live Demo",
+    badgeType: "test",
+    description:
+      "Interactive B2B SaaS CRM with Kanban deal pipeline, buying-signal tags, ICP scores, multi-currency (€/$/£/₹) weighted forecast, per-deal activity timeline, CSV export, and dark/light mode.",
+    tags: ["CRM", "Kanban", "Multi-Currency", "localStorage"],
+    url: "https://github.com/Nikilbb/signalcrm-pipeline",
+    liveUrl: "https://nikilbb.github.io/signalcrm-pipeline/",
+    note: "Cross-module forecast",
+  },
+  {
+    name: "ledgerops-erp",
+    title: "LedgerOps — Wholesale ERP",
+    category: "ERP Web App",
+    badge: "Live Demo",
+    badgeType: "test",
+    description:
+      "Interactive wholesale & e-commerce ERP with real cross-module workflows: receiving POs auto-updates SKU stock, fulfilling sales orders blocks overselling, deducts inventory & computes gross margin.",
+    tags: ["ERP", "Inventory", "PO / SO Flow", "Multi-Currency"],
+    url: "https://github.com/Nikilbb/ledgerops-erp",
+    liveUrl: "https://nikilbb.github.io/ledgerops-erp/",
+    note: "Real stock & margin math",
+  },
+  {
     name: "pulseboard-saas-analytics",
     title: "PulseBoard — SaaS Analytics",
     category: "SaaS Web App",
