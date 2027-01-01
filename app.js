@@ -126,6 +126,19 @@ const AI_PROJECTS = [
 
 const WEB_APPS = [
   {
+    name: "revleak",
+    title: "RevLeak — SaaS Revenue Leak Auditor",
+    category: "Founder Product",
+    badge: "Flagship · Live",
+    badgeType: "test",
+    description:
+      "Micro-SaaS billing auditor that scans Stripe/subscription CSVs privately in the browser with 6 deterministic checks (failed payments, expired trials, discount leakage, zombie seats, duplicates, at-risk renewals), live FX rates, PDF board reports & Firebase Auth. 4/4 unit tests passing.",
+    tags: ["Micro-SaaS", "Live FX", "PDF Report", "Firebase Auth"],
+    url: "https://github.com/Nikilbb/revleak",
+    liveUrl: "https://nikilbb.github.io/revleak/",
+    note: "Flagship product",
+  },
+  {
     name: "signalcrm-pipeline",
     title: "SignalCRM — B2B SaaS Pipeline",
     category: "CRM Web App",
